@@ -43,4 +43,25 @@ class FileController extends Controller
             echo "<p>$line</p>";
         }
     }
+
+    public function storageLocalCheckFile() {
+
+        $exists = Storage::exists("file01.txt");
+        //Ou
+        // $exists = Storage::disk("local")->exists("file01.txt");
+
+        if ($exists) {
+            echo "O ficheiro existe.";
+        } else {
+            echo "O ficheiro não existe.";
+        }
+
+        echo "<br>";
+
+        if (Storage::missing("file100.txt")) {
+            echo "O ficheiro não existe.";
+        } else {
+            echo "O ficheiro existe.";
+        }
+    }
 }
