@@ -96,4 +96,13 @@ class FileController extends Controller
         echo "<pre>";
             print_r($data);
     }
+
+    public function listFiles() {
+
+        // $files = Storage::files();
+        $files = Storage::disk("local")->files(null, true);
+
+        echo "<pre>";
+            print_r($files);
+    }
 }
