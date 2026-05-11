@@ -64,4 +64,36 @@ class FileController extends Controller
             echo "O ficheiro existe.";
         }
     }
+
+    public function storeJSON() {
+
+        $data = [
+            [
+                "name" => "joao",
+                "email" => "joao@gmail.com"
+            ],
+
+            [
+                "name" => "ana",
+                "email" => "ana@gmail.com"
+            ],
+
+            [
+                "name" => "carlos",
+                "email" => "carlos@gmail.com"
+            ],
+        ];
+
+        Storage::put("data.json", json_encode($data));
+
+        echo "Ficheiro JSON criado.";
+    }
+
+    public function readJSON() {
+        
+        $data = Storage::json("data.json");
+
+        echo "<pre>";
+            print_r($data);
+    }
 }
