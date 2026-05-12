@@ -105,4 +105,13 @@ class FileController extends Controller
         echo "<pre>";
             print_r($files);
     }
+
+    public function deleteFile() {
+        Storage::delete("file01.txt");
+
+        echo "Ficheiro removido com sucesso.";
+
+        //Delete all files:
+        // Storage::delete(Storage::files());
+    }
 }
