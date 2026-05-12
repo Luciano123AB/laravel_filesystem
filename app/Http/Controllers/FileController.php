@@ -157,4 +157,19 @@ class FileController extends Controller
 
         return view("list-files-for-download", compact("files"));
     }
+
+    public function uploadFile(Request $request) {
+        //Solução para guardar o ficheiro na pasta storage/app/uploads:
+        // $request->file("arquivo")->store("uploads");
+
+        //Para colocar o ficheiro na pasta storage/app/public:
+        // $request->file("arquivo")->store("public");
+
+        //Guardar o ficheiro com o nome original:
+        $file_name = $request->file("arquivo")->getClientOriginalName();
+
+        $request->file("arquivo")->storeAs("public", $file_name);
+
+        echo "Ficheiro enviado com sucesso.";
+    }
 }
