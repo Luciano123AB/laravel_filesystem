@@ -166,9 +166,17 @@ class FileController extends Controller
         // $request->file("arquivo")->store("public");
 
         //Guardar o ficheiro com o nome original:
-        $file_name = $request->file("arquivo")->getClientOriginalName();
+        // $file_name = $request->file("arquivo")->getClientOriginalName();
 
-        $request->file("arquivo")->storeAs("public", $file_name);
+        // $request->file("arquivo")->storeAs("public", $file_name);
+        //--------------------------------------------------
+
+        //Upload de ficheiro com validação:
+        $request->validate([
+            "arquivo" => "required|mimes:pdf,jpg,png|max:10"
+        ]);
+
+        $request->file("arquivo")->store("public");
 
         echo "Ficheiro enviado com sucesso.";
     }
